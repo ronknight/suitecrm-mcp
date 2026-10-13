@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Source for icon.png. Render it as a 256x256 PNG with a transparent background,
+     for example a headless Chrome screenshot of this file at window size 256,256. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a3c"/>
+      <stop offset="1" stop-color="#050a1a"/>
+    </linearGradient>
+    <radialGradient id="tint" cx="0.5" cy="0.48" r="0.55">
+      <stop offset="0" stop-color="#2fe39a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2fe39a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="node">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#b6ffd8"/>
+      <stop offset="1" stop-color="#2fe39a"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop offset="0.4" stop-color="#2fe39a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2fe39a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+  <rect width="256" height="256" rx="52" fill="url(#tint)"/>
+  <rect x="1" y="1" width="254" height="254" rx="51" fill="none" stroke="#b6ffd8" stroke-opacity="0.10" stroke-width="2"/>
+  <g filter="url(#soft)">
+    <g fill="none" stroke="#2fe39a" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round">
+      <path d="M34 44 Q58 46 66 70"/>
+      <path d="M224 38 Q206 44 204 62"/>
+      <path d="M30 186 Q24 156 40 130"/>
+      <path d="M96 232 Q132 244 176 230"/>
+    </g>
+    <g fill="#b6ffd8">
+      <circle cx="34" cy="44" r="3.5"/>
+      <circle cx="66" cy="70" r="3"/>
+      <circle cx="224" cy="38" r="3.5"/>
+      <circle cx="204" cy="62" r="3"/>
+      <circle cx="30" cy="186" r="3"/>
+      <circle cx="40" cy="130" r="3.5"/>
+      <circle cx="96" cy="232" r="3"/>
+      <circle cx="176" cy="230" r="3.5"/>
+    </g>
+  </g>
+  <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 200 C58 166 80 150 106 150 C132 150 154 166 154 200" stroke="#2fe39a" stroke-width="11"/>
+    <path d="M150 138 C156 135 162 134 168 134 C190 134 206 150 206 182" stroke="#2fe39a" stroke-width="11"/>
+    <circle cx="106" cy="106" r="25" stroke="#2fe39a" stroke-width="11"/>
+    <circle cx="168" cy="94" r="20" stroke="#2fe39a" stroke-width="11"/>
+    <path d="M58 200 C58 166 80 150 106 150 C132 150 154 166 154 200" stroke="#b6ffd8" stroke-width="4"/>
+    <path d="M150 138 C156 135 162 134 168 134 C190 134 206 150 206 182" stroke="#b6ffd8" stroke-width="4"/>
+    <circle cx="106" cy="106" r="25" stroke="#b6ffd8" stroke-width="4"/>
+    <circle cx="168" cy="94" r="20" stroke="#b6ffd8" stroke-width="4"/>
+  </g>
+  <g>
+    <circle cx="206" cy="182" r="14" fill="url(#halo)"/><circle cx="206" cy="182" r="9" fill="url(#node)"/>
+    <circle cx="58" cy="200" r="18" fill="url(#halo)"/><circle cx="58" cy="200" r="13" fill="url(#node)"/>
+    <circle cx="154" cy="200" r="18" fill="url(#halo)"/><circle cx="154" cy="200" r="13" fill="url(#node)"/>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+{
+  "name": "suitecrm-mcp",
+  "displayName": "MCP Server for SuiteCRM",
+  "description": "Read-first Model Context Protocol server for SuiteCRM 7 (v4.1 REST API): modules, fields, record search, email lookup, relationships and duplicate-account analysis, with optional previewed record writes.",
+  "version": "0.1.0",
+  "publisher": "pinoyitsolution",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0b1a3c",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.101.0",
+    "node": ">=18.17"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "suitecrm",
+    "crm",
+    "copilot",
+    "agent"
+  ],
+  "main": "./dist/extension.js",
+  "bin": {
+    "suitecrm-mcp": "dist/server.js"
+  },
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "suitecrmMcp.servers",
+        "label": "SuiteCRM"
+      }
+    ],
+    "commands": [
+      {
+        "command": "suitecrmMcp.configure",
+        "title": "Add or Edit Profile",
+        "category": "SuiteCRM MCP"
+      },
+      {
+        "command": "suitecrmMcp.clearCredentials",
+        "title": "Clear Stored Credentials",
+        "category": "SuiteCRM MCP"
+      }
+    ],
+    "configuration": {
+      "title": "SuiteCRM MCP",
+      "properties": {
+        "suitecrmMcp.profiles": {
+          "type": "array",
+          "scope": "application",
+          "default": [],
+          "markdownDescription": "One MCP server is registered per profile (for example `staging` and `production`). Credentials are kept in VS Code Secret Storage, never in settings. Use **SuiteCRM MCP: Add or Edit Profile** to create one.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                "description": "Short profile name, e.g. staging or production."
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://\\S+$",
+                "description": "SuiteCRM site URL, e.g. https://crm.example.com (the /service/v4_1/rest.php path is added for you)."
+              },
+              "environmentLabel": {
+                "type": "string",
+                "description": "Label shown in every write preview, e.g. staging or production."
+              },
+              "accountNumberField": {
+                "type": "string",
+                "pattern": "^([A-Za-z0-9_]+)?$",
+                "description": "Accounts field holding your customer/account number, used by the duplicate finder."
+              },
+              "allowWrites": {
+                "type": "boolean",
+                "default": false,
+                "description": "Enable the create and update record tools. Deletes and merges are never available."
+              }
+            }
+          }
+        },
+        "suitecrmMcp.nodePath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Node.js executable used to run the server. Leave empty to use the runtime bundled with VS Code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test out/test/",
+    "nda-check": "node scripts/nda-check.mjs --strict",
+    "vscode:prepublish": "npm run nda-check && npm run typecheck && node esbuild.mjs --production",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "~1.101.0",
+    "@vscode/vsce": "^3.7.0",
+    "esbuild": "^0.25.10",
+    "typescript": "~5.9.3"
+  }
+}
