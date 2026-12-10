@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+#### 2026-12-10 - Added openspec dataflow/workflow diagrams and NDA-safe copies
+
+- Added `openspec/diagram/dataflow.md`, `openspec/diagram/workflow.md`, and NDA-safe copies in `openspec/diagram/nda-safe/` (`dataflow.md`, `workflow.md`, `request-flow.md`).
+
 #### 2026-10-13 - Extension icon
 
 - Added an extension icon (`images/icon.png`, source `images/icon.svg`): two glowing contacts in the publisher's node-graph style, plus a dark gallery banner. Original artwork, no SuiteCRM branding.
